@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arm Holdings | FedEx Sales Intel Brief</title>
+<style>
+  /* ===== FEDEX BRAND TOKENS ===== */
+  :root {
+    --fdx-purple:    #4D148C;
+    --fdx-purple-lt: #6A2BA8;
+    --fdx-purple-bg: #F3EEF9;
+    --fdx-orange:    #FF6200;
+    --fdx-orange-lt: #FFF0E6;
+    --fdx-white:     #FFFFFF;
+    --fdx-gray-50:   #F8F9FA;
+    --fdx-gray-100:  #F0F1F3;
+    --fdx-gray-200:  #E2E4E8;
+    --fdx-gray-400:  #9AA0AC;
+    --fdx-gray-600:  #5A6070;
+    --fdx-gray-800:  #1C2033;
+    --fdx-green:     #00875A;
+    --fdx-green-bg:  #E3F5EE;
+    --fdx-amber:     #B45309;
+    --fdx-amber-bg:  #FEF3C7;
+    --shadow-sm:     0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md:     0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --radius:        10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--fdx-gray-50);
+    color: var(--fdx-gray-800);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--fdx-purple);
+    padding: 0 32px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-logo { display: flex; align-items: center; gap: 12px; }
+  .logo-fed { font-size: 22px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px; }
+  .logo-ex { font-size: 22px; font-weight: 900; color: var(--fdx-orange); letter-spacing: -0.5px; }
+  .topbar-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .topbar-right { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  .page { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
+
+  .hero {
+    background: var(--fdx-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    border-top: 4px solid var(--fdx-orange);
+  }
+  .hero-company-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fdx-orange); margin-bottom: 6px; }
+  .hero-company-name { font-size: 26px; font-weight: 800; color: var(--fdx-gray-800); line-height: 1.15; margin-bottom: 4px; }
+  .hero-company-desc { font-size: 13px; color: var(--fdx-gray-600); }
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+  .fit-badge { background: var(--fdx-purple); color: #fff; border-radius: 8px; padding: 10px 18px; text-align: center; }
+  .fit-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+  .fit-score { font-size: 32px; font-weight: 900; line-height: 1; }
+  .fit-max { font-size: 14px; opacity: 0.6; }
+  .rfq-badge { background: var(--fdx-orange); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; }
+  .chip { background: var(--fdx-gray-100); border: 1px solid var(--fdx-gray-200); border-radius: 6px; padding: 4px 10px; font-size: 12px; color: var(--fdx-gray-600); }
+  .chip strong { color: var(--fdx-gray-800); }
+
+  .snapshot { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px; }
+  .snap { background: var(--fdx-white); border: 1px solid var(--fdx-gray-200); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+  .snap-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fdx-gray-400); margin-bottom: 5px; }
+  .snap-value { font-size: 15px; font-weight: 700; color: var(--fdx-gray-800); }
+
+  .card { background: var(--fdx-white); border: 1px solid var(--fdx-gray-200); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 14px; overflow: hidden; }
+  .card-header { display: flex; align-items: center; gap: 12px; padding: 15px 20px; cursor: pointer; user-select: none; transition: background 0.12s; }
+  .card-header:hover { background: var(--fdx-gray-50); }
+  .card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: var(--fdx-gray-100); flex-shrink: 0; }
+  .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--fdx-gray-800); flex: 1; }
+  .card-chevron { color: var(--fdx-gray-400); font-size: 11px; transition: transform 0.2s; }
+  .card-chevron.open { transform: rotate(90deg); }
+  .card-body { display: none; padding: 4px 20px 20px; border-top: 1px solid var(--fdx-gray-100); color: var(--fdx-gray-600); line-height: 1.75; }
+  .card-body.open { display: block; }
+  .card-body p { margin-top: 12px; }
+  .card-body p:first-child { margin-top: 0; }
+  .card-body ul { padding-left: 18px; margin-top: 10px; }
+  .card-body ul li { margin-bottom: 7px; }
+  .card-body strong { color: var(--fdx-gray-800); }
+
+  .card.opp-card { border-color: var(--fdx-purple); border-width: 2px; }
+  .card.opp-card .card-header { background: var(--fdx-purple-bg); }
+  .card.opp-card .card-header:hover { background: #EAE2F5; }
+  .card.opp-card .card-title { color: var(--fdx-purple); }
+  .card.opp-card .card-icon { background: var(--fdx-purple); color: #fff; }
+
+  .pitch-hooks { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .hook { display: flex; gap: 12px; background: var(--fdx-purple-bg); border-left: 4px solid var(--fdx-purple); border-radius: 0 8px 8px 0; padding: 12px 16px; }
+  .hook-num { font-size: 12px; font-weight: 800; color: var(--fdx-purple); min-width: 20px; padding-top: 1px; }
+  .hook-text { font-size: 13px; color: var(--fdx-gray-800); line-height: 1.6; }
+  .hook-service-tag { display: inline-block; background: var(--fdx-purple); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+
+  .opp-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .opp-cell { background: var(--fdx-gray-50); border: 1px solid var(--fdx-gray-200); border-radius: 8px; padding: 12px; }
+  .opp-cell-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--fdx-gray-400); margin-bottom: 5px; }
+  .opp-cell-value { font-size: 13px; font-weight: 600; color: var(--fdx-gray-800); line-height: 1.4; }
+
+  .risk-box { background: var(--fdx-amber-bg); border: 1px solid #FCD34D; border-left: 4px solid var(--fdx-amber); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-top: 16px; font-size: 13px; color: #78350F; line-height: 1.6; }
+  .risk-box strong { color: #78350F; }
+
+  .news-list { margin-top: 4px; }
+  .news-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--fdx-gray-100); }
+  .news-item:last-child { border-bottom: none; }
+  .news-date { font-size: 11px; font-weight: 700; color: var(--fdx-orange); min-width: 68px; padding-top: 2px; white-space: nowrap; }
+  .news-headline { font-size: 13px; font-weight: 600; color: var(--fdx-gray-800); margin-bottom: 3px; }
+  .news-relevance { font-size: 12px; color: var(--fdx-gray-600); }
+  .fdx-tag { display: inline-block; background: var(--fdx-orange-lt); color: var(--fdx-orange); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .contact-card { background: var(--fdx-gray-50); border: 1px solid var(--fdx-gray-200); border-radius: 8px; padding: 14px; }
+  .contact-name { font-size: 14px; font-weight: 700; color: var(--fdx-gray-800); margin-bottom: 2px; }
+  .contact-role { font-size: 12px; color: var(--fdx-purple); font-weight: 600; margin-bottom: 6px; }
+  .contact-note-text { font-size: 12px; color: var(--fdx-gray-600); line-height: 1.5; }
+  .contact-highlight { display: inline-block; background: var(--fdx-green-bg); color: var(--fdx-green); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 6px; }
+  .contact-note { background: var(--fdx-gray-50); border: 1px dashed var(--fdx-gray-200); border-radius: 8px; padding: 12px 14px; margin-top: 14px; font-size: 12px; color: var(--fdx-gray-400); font-style: italic; }
+
+  .card-body a { color: var(--fdx-purple); text-decoration: none; }
+  .card-body a:hover { text-decoration: underline; }
+
+  .footer { margin-top: 32px; padding-top: 16px; border-top: 2px solid var(--fdx-gray-200); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .footer-left { font-size: 11px; color: var(--fdx-gray-400); }
+  .footer-left strong { color: var(--fdx-purple); }
+
+  @media (max-width: 720px) {
+    .snapshot { grid-template-columns: repeat(3, 1fr); }
+    .opp-meta { grid-template-columns: 1fr 1fr; }
+    .hero { flex-direction: column; }
+    .hero-right { align-items: flex-start; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .topbar { padding: 0 16px; }
+    .page { padding: 16px 14px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div><span class="logo-fed">Fed</span><span class="logo-ex">Ex</span></div>
+    <div class="topbar-label">Sales Intelligence Brief</div>
+  </div>
+  <div class="topbar-right">Internal Use Only &bull; 2026-05-26</div>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div>
+      <div class="hero-company-label">Pre-Call Brief &bull; Open RFQ</div>
+      <div class="hero-company-name">Arm Holdings plc</div>
+      <div class="hero-company-desc">Semiconductor IP Design &bull; Cambridge, UK &bull; NASDAQ: ARM &bull; Majority owner: SoftBank Group</div>
+    </div>
+    <div class="hero-right">
+      <div class="fit-badge">
+        <div class="fit-label">FedEx Fit Score</div>
+        <div><span class="fit-score">7</span><span class="fit-max"> / 10</span></div>
+      </div>
+      <div class="rfq-badge">Open RFQ</div>
+      <div class="chip">FY2026 Revenue: <strong>$4.92B</strong></div>
+      <div class="chip">AGI CPU demand: <strong>$20B+</strong></div>
+    </div>
+  </div>
+
+  <div class="snapshot">
+    <div class="snap"><div class="snap-label">HQ</div><div class="snap-value">Cambridge, UK</div></div>
+    <div class="snap"><div class="snap-label">Revenue</div><div class="snap-value">$4.92B</div></div>
+    <div class="snap"><div class="snap-label">Employees</div><div class="snap-value">~8,330</div></div>
+    <div class="snap"><div class="snap-label">Global Offices</div><div class="snap-value">70+</div></div>
+    <div class="snap"><div class="snap-label">HQ Campus</div><div class="snap-value">425,000 sq ft</div></div>
+    <div class="snap"><div class="snap-label">Founded</div><div class="snap-value">1990</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#127962;</div>
+      <div class="card-title">1. Business Overview</div>
+      <div class="card-chevron open">&#9654;</div>
+    </div>
+    <div class="card-body open">
+      <p>Arm Holdings plc is the world's leading semiconductor IP company, headquartered at Peterhouse Technology Park in Cambridge, UK. Arm designs processor architectures (CPU, GPU, NPU) and licenses them to over 1,000 global partners including Apple, Qualcomm, Samsung, NVIDIA, and MediaTek. Partners pay an upfront license fee plus a per-chip royalty. Arm does not manufacture chips itself.</p>
+      <p>Arm architecture powers 95% of the world's smartphones, 80% of digital cameras, and is the dominant platform in mobile, IoT, and automotive computing. Revenue model: <strong>Licensing ($2.31B, +25% YoY) + Royalties ($2.61B, +21% YoY) = $4.92B FY2026</strong> (record).</p>
+      <p><strong>Historic inflection point:</strong> In March 2026, after 35 years as a pure IP licensor, Arm launched its first in-house silicon product -- the Arm AGI CPU. A 136-core AI data center processor built on TSMC 3nm, designed for agentic AI workloads. Meta is the launch customer. Over $20B in customer demand across FY2027-28. Volume shipments begin H2 2026 with ~$90-100M in chip revenue recognised in Q4 FY2026 alone. This silicon pivot fundamentally changes Arm's logistics profile.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#127758;</div>
+      <div class="card-title">2. Logistics Footprint</div>
+      <div class="card-chevron">&#9654;</div>
+    </div>
+    <div class="card-body">
+      <p>Arm has historically been a light-asset IP business with modest logistics needs. The 2026 silicon pivot changes this materially. Two distinct logistics profiles now apply:</p>
+      <ul>
+        <li><strong>Cambridge HQ Campus:</strong> Peterhouse Technology Park, 7 buildings, 425,000+ sq ft. New Optic building completed Feb 2025 (95,000 sq ft). Inbound: IT infrastructure, lab and test equipment, engineering hardware, office supplies. Outbound: document express, engineering samples, IP documentation to global partners.</li>
+        <li><strong>Global Engineering Network:</strong> 70+ offices in UK, USA (San Jose, Austin, San Diego), Germany, France, Japan, South Korea, Taiwan, India, China. Cross-border: IP packages, NDA documentation, hardware test kits, engineering samples.</li>
+        <li><strong>New Silicon Supply Chain (2026):</strong> AGI CPU manufactured at TSMC Taiwan (3nm). Flow: TSMC fab (Taiwan) -- qualification/test -- customer hyperscalers (US data centers: Meta, AWS, Google Cloud, Microsoft Azure, Oracle, OpenAI). Arm will need express freight + customs brokerage for prototype batches, qualification units, and volume production shipments.</li>
+        <li><strong>Lab and data center equipment:</strong> Heavy server hardware and semiconductor test systems move between global R&amp;D centers. FedEx Freight / LTL relevant for larger consignments.</li>
+        <li><strong>Key trade lanes:</strong> UK -- Taiwan (TSMC), UK -- USA (hyperscalers + DreamBigSemi San Jose), UK -- South Korea (Samsung, SK Hynix), UK -- Japan (SoftBank parent), UK -- Germany (engineering centers).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#128225;</div>
+      <div class="card-title">3. Supply Chain Signals</div>
+      <div class="card-chevron">&#9654;</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Silicon pivot creates entirely new logistics flows (2026):</strong> Arm is now a hardware company for the first time. AGI CPU prototype and production shipments (TSMC Taiwan to US/EU data centers) are time-critical and high-value. No incumbent carrier has been publicly confirmed for these routes -- this is a greenfield opportunity.</li>
+        <li><strong>Volume ramp is steep:</strong> $90-100M worth of AGI CPUs to be shipped Q4 FY2026. $20B+ in customer demand spans FY2027-28. Arm's own FY2031 target is $15B in chip revenue alone. Freight volumes will compound accordingly.</li>
+        <li><strong>Campus expansion complete (Feb 2025):</strong> Optic building open; Arm now occupies 425,000+ sq ft across 7 buildings in Cambridge. Ongoing facilities procurement and IT infrastructure deliveries are a stable, recurring corporate account opportunity.</li>
+        <li><strong>M&amp;A (DreamBigSemi, $265M, 2025):</strong> San Jose, CA acquisition. Integration logistics: equipment moves, asset transfers, personnel kits UK-USA. Ongoing transatlantic express freight between Cambridge HQ and San Jose.</li>
+        <li><strong>Supply chain build-out underway:</strong> Arm is actively securing wafer supply, memory, packaging, and testing capacity for AGI CPU production. The company is building a hardware procurement and supply chain function from scratch -- FedEx can shape those logistics decisions now, before contracts are signed.</li>
+        <li><strong>Potential Cerebras acquisition (May 2026):</strong> Reported approach (rebuffed) for wafer-scale chip maker Cerebras. If revived, it would add very large-format semiconductor freight requirements to the mix.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#128240;</div>
+      <div class="card-title">4. News Triggers</div>
+      <div class="card-chevron">&#9654;</div>
+    </div>
+    <div class="card-body">
+      <div class="news-list">
+        <div class="news-item"><div class="news-date">Mar 2026</div><div class="news-body"><div class="news-headline">Arm launches AGI CPU -- first in-house silicon product; Meta is launch customer <span class="fdx-tag">Priority</span></div><div class="news-relevance">Opens entirely new freight flows with no incumbent carrier. TSMC Taiwan to US/EU hyperscaler data centers. Express + customs brokerage opportunity.</div></div></div>
+        <div class="news-item"><div class="news-date">Q4 FY26</div><div class="news-body"><div class="news-headline">$90-100M in AGI CPU shipments planned for Q4 FY2026 <span class="fdx-tag">Priority</span></div><div class="news-relevance">First material volume of high-value semiconductor freight. FedEx International Priority with semiconductor SLA is a strong differentiator vs. DHL.</div></div></div>
+        <div class="news-item"><div class="news-date">Feb 2025</div><div class="news-body"><div class="news-headline">Optic building opens -- Arm Cambridge campus grows to 425,000 sq ft across 7 buildings</div><div class="news-relevance">Increased corporate inbound volume: IT infrastructure, lab equipment, facilities. Consolidate Cambridge campus courier account under FedEx UK.</div></div></div>
+        <div class="news-item"><div class="news-date">2025</div><div class="news-body"><div class="news-headline">Arm acquires DreamBigSemi (San Jose, CA) for $265M</div><div class="news-relevance">Ongoing transatlantic express freight between Cambridge HQ and San Jose. Integration equipment moves, recurring cross-border shipments.</div></div></div>
+        <div class="news-item"><div class="news-date">FY2026</div><div class="news-body"><div class="news-headline">Arm reports $4.92B FY2026 revenue; fourth consecutive record quarter; $20B+ AGI CPU demand</div><div class="news-relevance">Financial strength confirms growing logistics budget. Pitch value and reliability, not price.</div></div></div>
+        <div class="news-item"><div class="news-date">May 2026</div><div class="news-body"><div class="news-headline">Arm / SoftBank reported preliminary approach to acquire Cerebras Systems</div><div class="news-relevance">If deal proceeds, adds wafer-scale hardware logistics to the mix. Leverage SoftBank parent relationship.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#128100;</div>
+      <div class="card-title">5. Key Contacts &amp; Entry Points</div>
+      <div class="card-chevron">&#9654;</div>
+    </div>
+    <div class="card-body">
+      <div class="contact-cards">
+        <div class="contact-card"><div class="contact-name">David Simmons</div><div class="contact-role">Director, Indirect Procurement</div><div class="contact-note-text">Indirect procurement covers logistics, facilities, and corporate services. Likely responsible for courier and freight carrier agreements. Primary RFQ contact.</div><div class="contact-highlight">Primary RFQ Target</div></div>
+        <div class="contact-card"><div class="contact-name">Mark Wright</div><div class="contact-role">Director, Procurement Operations</div><div class="contact-note-text">Leads procurement process and governance framework globally. Runs the RFQ process and vendor selection methodology.</div><div class="contact-highlight">RFQ Process Owner</div></div>
+        <div class="contact-card"><div class="contact-name">Hardware Supply Chain Lead (new)</div><div class="contact-role">Hardware Operations / Supply Chain (emerging)</div><div class="contact-note-text">Arm is building a hardware supply chain function from scratch for AGI CPU. Watch LinkedIn for new hires with "supply chain" or "hardware operations" at Arm in 2026.</div><div class="contact-highlight">Watch LinkedIn</div></div>
+        <div class="contact-card"><div class="contact-name">Jason Child</div><div class="contact-role">CFO, Arm Holdings</div><div class="contact-note-text">Final authority on major vendor contracts. Sets budget envelope and strategic vendor priorities. Quoted on AGI CPU supply chain build-out.</div><div class="contact-highlight">Executive Sponsor</div></div>
+      </div>
+      <div class="contact-note">Procurement entry point: procurement@arm.com. For direct outreach, approach David Simmons or Mark Wright via LinkedIn. Reference FedEx's TSMC Taiwan network and customs brokerage capabilities as conversation openers.</div>
+    </div>
+  </div>
+
+  <div class="card opp-card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#128640;</div>
+      <div class="card-title">6. FedEx Opportunity &amp; RFQ Angles</div>
+      <div class="card-chevron open">&#9654;</div>
+    </div>
+    <div class="card-body open">
+      <div class="opp-meta">
+        <div class="opp-cell"><div class="opp-cell-label">Fit Score</div><div class="opp-cell-value" style="font-size:22px;font-weight:900;color:var(--fdx-purple);">7 / 10</div></div>
+        <div class="opp-cell"><div class="opp-cell-label">Primary Angle</div><div class="opp-cell-value">International Priority Express + Trade Networks</div></div>
+        <div class="opp-cell"><div class="opp-cell-label">Revenue Potential</div><div class="opp-cell-value">Mid-to-high; grows rapidly from H2 2026</div></div>
+        <div class="opp-cell"><div class="opp-cell-label">RFQ Window</div><div class="opp-cell-value" style="color:var(--fdx-orange);font-weight:700;">NOW -- before carrier contracts set</div></div>
+      </div>
+      <div class="pitch-hooks">
+        <div class="hook"><div class="hook-num">01</div><div class="hook-text"><div class="hook-service-tag">International Priority + Trade Networks</div><br><strong>AGI CPU hardware logistics -- greenfield, no incumbent.</strong> Arm's first physical product ships H2 2026: high-value, time-critical semiconductor consignments from TSMC Taiwan to US/EU hyperscaler data centers. FedEx has deep Taiwan-UK-US express freight infrastructure and semiconductor customs expertise that DHL cannot match for speed.</div></div>
+        <div class="hook"><div class="hook-num">02</div><div class="hook-text"><div class="hook-service-tag">International Priority Express</div><br><strong>Global 70-office express network -- one consolidated account.</strong> Arm manages 70+ engineering centers across UK, USA, Japan, South Korea, Taiwan, Germany, India. A centrally negotiated FedEx global account replaces fragmented local carrier management and gives Arm unified tracking and billing.</div></div>
+        <div class="hook"><div class="hook-num">03</div><div class="hook-text"><div class="hook-service-tag">FedEx Freight / LTL</div><br><strong>Lab and data center equipment logistics.</strong> Arm's AGI CPU R&amp;D requires large-format semiconductor test systems, server racks, and data center hardware to move between Cambridge HQ, TSMC Taiwan, and US customer sites. FedEx Freight LTL with white-glove handling is the right fit.</div></div>
+        <div class="hook"><div class="hook-num">04</div><div class="hook-text"><div class="hook-service-tag">FedEx Trade Networks</div><br><strong>Semiconductor customs brokerage and export compliance.</strong> Arm AGI CPUs will face ECCN export controls (US-manufactured IP on TSMC silicon). FedEx Trade Networks has dedicated semiconductor trade compliance specialists -- a genuine differentiator vs. DHL Global Forwarding. Offer a joint compliance workshop as part of the RFQ process.</div></div>
+        <div class="hook"><div class="hook-num">05</div><div class="hook-text"><div class="hook-service-tag">Strategic Account</div><br><strong>SoftBank parent group synergy lever.</strong> SoftBank Group (Arm's majority owner) is one of Japan's largest corporate logistics spenders. Leverage any existing SoftBank-FedEx Japan relationship as a group-level introduction to Arm's Cambridge procurement team.</div></div>
+      </div>
+      <div class="risk-box"><strong>Risks and competitive gaps:</strong> Arm's current Cambridge HQ courier is not publicly known -- DHL Express UK is the most likely incumbent. For semiconductor freight, DHL Global Forwarding and Kuehne+Nagel have established TSMC-lane relationships. FedEx must lead with service differentiation (speed, semiconductor SLA, customs expertise) rather than price. Volume chip shipments only reach material scale from Q4 2026 -- the window to be onboarded before first production runs is narrow.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">&#128206;</div>
+      <div class="card-title">7. Sources</div>
+      <div class="card-chevron">&#9654;</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><a href="https://newsroom.arm.com/news/arm-agi-cpu-launch" target="_blank">Arm Newsroom: AGI CPU Launch (Mar 2026)</a></li>
+        <li><a href="https://www.cnbc.com/2026/03/24/arm-launches-its-own-cpu-with-meta-as-first-customer.html" target="_blank">CNBC: Arm releases first in-house chip, Meta as launch customer</a></li>
+        <li><a href="https://newsroom.arm.com/news/arm-q3-fye26-results" target="_blank">Arm Q3 FY2026 Financial Results</a></li>
+        <li><a href="https://www.tomshardware.com/pc-components/cpus/arms-usd2-billion-in-agi-cpu-sales-are-still-not-enough-to-penetrate-5-percent-of-overall-market-share-analyst-reveals-at-least-usd90-million-worth-of-cpus-to-be-shipped-before-fy2027" target="_blank">Tom's Hardware: $90M+ in AGI CPU shipments before FY2027</a></li>
+        <li><a href="https://www.uktech.news/news/arm-expands-to-new-site-in-cambridge-20250127" target="_blank">UKTN: Arm expands to new site in Cambridge (Jan 2025)</a></li>
+        <li><a href="https://www.britishland.com/news/british-land-announces-arm-will-have-expanded-presence-at-peterhouse-technology-park-cambridge/" target="_blank">British Land: Arm expanded presence at Peterhouse Technology Park</a></li>
+        <li><a href="https://omdia.tech.informa.com/blogs/2026/apr/arm-steps-deeper-into-silicon-implications-for-the-semiconductor-value-chain" target="_blank">Omdia: Arm steps deeper into silicon (Apr 2026)</a></li>
+        <li><a href="https://theorg.com/org/arm/org-chart/mark-wright" target="_blank">The Org: Mark Wright, Director of Procurement Operations, Arm</a></li>
+        <li><a href="https://rocketreach.co/david-simmons-email_7241015" target="_blank">RocketReach: David Simmons, Director Indirect Procurement, Arm</a></li>
+        <li><a href="https://www.arm.com/company/suppliers" target="_blank">Arm Supplier Portal (procurement@arm.com)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Generated by <strong>Sales Intel Generator</strong> &bull; 2026-05-26 &bull; Sources: Web Research + Claude &bull; For internal FedEx use only</div>
+    <div class="footer-left">Scope: Full Group &bull; Context: Open RFQ &bull; Service focus: Intl Priority / Freight / Trade Networks</div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(header) {
+    const chevron = header.querySelector('.card-chevron');
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+  }
+</script>
+
+</body>
+</html>
